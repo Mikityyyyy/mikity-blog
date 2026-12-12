@@ -6,6 +6,8 @@ export const GET: APIRoute = ({ site, url }) => {
 	const body = [
 		"User-agent: *",
 		"Allow: /",
+		// 記事の画像は検索に出す。管理画面とAPIは除外する
+		"Allow: /_emdash/api/media/file/",
 		"Disallow: /_emdash/",
 		"",
 		...["GPTBot", "Google-Extended", "CCBot", "ClaudeBot", "Applebot-Extended", "Bytespider", "meta-externalagent"].flatMap((agent) => [

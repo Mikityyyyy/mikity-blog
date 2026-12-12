@@ -39,7 +39,7 @@ const {
 const siteOrigin = Astro.site?.origin ?? Astro.url.origin;
 const fullTitle = title ? `${title} | ${siteName}` : `${siteName} | ${siteTagline}`;
 const ogImage = new URL(image || defaultOgImage, siteOrigin).toString();
-const isErrorOrNoindex = Astro.response.status >= 400 || robots === "noindex";
+const isErrorOrNoindex = Astro.response.status >= 400 || Boolean(robots?.includes("noindex"));
 const canonicalUrl =
 	canonical === null || isErrorOrNoindex ? null : (canonical ?? new URL(Astro.url.pathname, siteOrigin).toString());
 
@@ -48,7 +48,8 @@ const pageCtx = createPublicPageContext({
 	kind: content ? "content" : "custom",
 	pageType: type,
 	title: fullTitle,
-	pageTitle: title ?? siteName,
+	// SNSで共有したときに「Blog」「About」だけにならないよう、記事以外はサイト名つきのタイトルを使う
+	pageTitle: type === "article" && title ? title : fullTitle,
 	description,
 	canonical: canonicalUrl,
 	image: ogImage,
@@ -69,7 +70,6 @@ const enableAnalytics = import.meta.env.PROD;
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="theme-color" content="#ffffff" />
-		<Font cssVariable="--font-sans" preload />
 		<Font cssVariable="--font-latin" preload />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />

@@ -3,7 +3,8 @@ import { decodeSlug, getEmDashCollection, getEmDashEntry, getSeoMeta } from "emd
 import { Image, PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import StoryCard from "../../components/StoryCard.astro";
-import { siteName } from "../../lib/site-content";
+import { siteName, socialLinks } from "../../lib/site-content";
+import { works } from "../../lib/works";
 import { formatDate, primaryCategory, readingMinutes, withCategories } from "../../lib/posts";
 import "../../styles/prose.css";
 
@@ -42,12 +43,34 @@ const publishedAt = post.data.publishedAt ?? null;
 const authorName = post.data.byline?.displayName ?? "Mikity";
 const pageUrl = new URL(path, siteOrigin).toString();
 
+// 次に読む：同じカテゴリの記事を先に、足りない分は新着で補う
 const { entries: recent } = await getEmDashCollection("posts", {
 	status: "published",
 	orderBy: { published_at: "desc" },
-	limit: 4,
+	limit: 13,
 });
-const readNext = await withCategories(recent.filter((entry) => entry.id !== post.id).slice(0, 3));
+const others = await withCategories(recent.filter((entry) => entry.id !== post.id));
+const readNext = [
+	...others.filter((story) => category && story.category?.slug === category.slug),
+	...others.filter((story) => !category || story.category?.slug !== category.slug),
+].slice(0, 3);
+
+// この記事で作ったもの（Works）
+const relatedWork = works.find((work) => work.story?.href === path);
+const authorLinks = socialLinks.filter((social) => social.primary);
+
+const breadcrumb = {
+	"@context": "https://schema.org",
+	"@type": "BreadcrumbList",
+	itemListElement: [
+		{ "@type": "ListItem", position: 1, name: siteName, item: `${siteOrigin}/` },
+		{ "@type": "ListItem", position: 2, name: "Blog", item: `${siteOrigin}/blog` },
+		...(category
+			? [{ "@type": "ListItem", position: 3, name: category.label, item: `${siteOrigin}/category/${category.slug}` }]
+			: []),
+		{ "@type": "ListItem", position: category ? 4 : 3, name: post.data.title, item: pageUrl },
+	],
+};
 ---
 
 <Base
@@ -61,6 +84,7 @@ const readNext = await withCategories(recent.filter((entry) => entry.id !== post
 	modifiedTime={post.data.updatedAt.toISOString()}
 	author={authorName}
 	content={{ collection: "posts", id: post.data.id, slug }}
+	jsonLd={breadcrumb}
 >
 	<article class="article">
 		<header class="shell article__head">
@@ -100,6 +124,35 @@ const readNext = await withCategories(recent.filter((entry) => entry.id !== post
 						</ul>
 					)
 				}
+				{
+					relatedWork && (
+						<a class="article__work" href={`/works/${relatedWork.slug}`}>
+							<span class="eyebrow">Works</span>
+							<span class="article__work-title">
+								{relatedWork.title} — {relatedWork.tagline}
+							</span>
+							<span class="article__work-more">この記事でつくったものを見る →</span>
+						</a>
+					)
+				}
+				<aside class="author" aria-label="この記事を書いた人">
+					<img class="author__photo" src="/profile.png" alt="" width="64" height="64" loading="lazy" decoding="async" />
+					<div>
+						<p class="author__name">
+							<a href="/about">{authorName}</a>
+						</p>
+						<p class="author__bio">会社員。筋トレを軸にHYROXやマラソンに挑戦しながら、Claude Codeで日々の道具をつくっています。</p>
+						<p class="author__links">
+							<a href="/about">About</a>
+							<a href="/works">Works</a>
+							{authorLinks.map((social) => (
+								<a href={social.href} target="_blank" rel="noreferrer">
+									{social.label}
+								</a>
+							))}
+						</p>
+					</div>
+				</aside>
 				<div class="article__actions">
 					<a href="/blog" class="text-link">← Blog</a>
 					<a

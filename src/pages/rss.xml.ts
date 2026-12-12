@@ -13,7 +13,7 @@ export const GET: APIRoute = async ({ site, url }) => {
 	const items = posts
 		.filter((post) => post.data.publishedAt)
 		.map((post) => {
-			const link = `${origin}/blog/${post.id}`;
+			const link = `${origin}/blog/${encodeURIComponent(post.id)}`;
 			return `    <item>
       <title>${escapeXml(post.data.title)}</title>
       <link>${link}</link>

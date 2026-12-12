@@ -34,7 +34,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
 	if (isWww || isHttp || hasTrailingSlash) {
 		const host = isWww ? "mikitylife.com" : context.url.host;
 		const normalizedPath = hasTrailingSlash ? pathname.replace(/\/+$/, "") : pathname;
-		return context.redirect(`https://${host}${normalizedPath}${search}`, 301);
+		const protocol = import.meta.env.DEV ? context.url.protocol : "https:";
+		return context.redirect(`${protocol}//${host}${normalizedPath}${search}`, 301);
 	}
 	const response = await next();
 	for (const [key, value] of Object.entries(securityHeaders)) {
