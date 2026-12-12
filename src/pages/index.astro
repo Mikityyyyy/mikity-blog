@@ -9,14 +9,14 @@ import { works } from "../lib/works";
 const { entries, error, cacheHint } = await getEmDashCollection("posts", {
 	status: "published",
 	orderBy: { published_at: "desc" },
-	limit: 7,
+	limit: 6,
 });
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 const unavailable = Boolean(error);
 const stories = await withCategories(entries);
 // トップの大きな写真はサイト紹介で固定し、記事はすべて新着として下に並べる
-const latest = stories.slice(0, 6);
+const latest = stories;
 ---
 
 <Base>
@@ -36,8 +36,12 @@ const latest = stories.slice(0, 6);
 			<h1 id="hero-title">仕事、身体、学び、暮らしの記録。</h1>
 			<p class="hero__lede">
 				会社員をしながら、筋トレを軸に身体を動かす毎日。トレーニングも、仕事も、学びも。試してわかったことを綴ります。
+				最近は、コードを書けないわたしがClaude Codeで、トレーニングや暮らしの道具をつくった記録が中心です。
 			</p>
-			<a class="button" href="/about">このブログについて</a>
+			<div class="hero__actions">
+				<a class="button" href="/blog">記事を読む</a>
+				<a class="button button--ghost" href="/about">このブログについて</a>
+			</div>
 		</div>
 	</section>
 
@@ -112,6 +116,9 @@ const latest = stories.slice(0, 6);
 							</a>
 						</article>
 					))}
+				</div>
+				<div class="section__more">
+					<a class="button button--ghost" href="/works">つくったものを見る</a>
 				</div>
 			</section>
 		)

@@ -13,7 +13,7 @@ export const socialLinks = [
   { label: "TikTok", handle: "@mikity__97", href: "https://www.tiktok.com/@mikity__97", primary: true },
   { label: "Threads", handle: "@mikity__97", href: "https://www.threads.com/@mikity__97", primary: true },
   { label: "X", handle: "@mikity__97", href: "https://x.com/mikity__97", primary: false },
-  { label: "note", handle: "@mikityyyyy", href: "https://note.com/mikityyyyy", primary: false },
+  { label: "note", handle: "@mikity__97", href: "https://note.com/mikity__97", primary: false },
 ] as const;
 
 // slugはEmDashのカテゴリ（seed/seed.json）と一致させる

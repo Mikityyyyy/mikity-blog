@@ -6,7 +6,8 @@ const jsonLd = {
 	"@context": "https://schema.org",
 	"@type": "Person",
 	name: "Mikity",
-	url: siteUrl,
+	url: `${siteUrl}/about`,
+	image: `${siteUrl}/profile.png`,
 	description: siteDescription,
 	sameAs: socialLinks.map((social) => social.href),
 };
@@ -24,6 +25,9 @@ const jsonLd = {
 				<h1>29歳会社員 × Hybrid Athlete</h1>
 				<p>普段は会社員としてBizDevとマーケティングを担当しています。仕事の合間に筋トレを続けながら、HYROXやマラソンにも挑戦しています。</p>
 				<p>英語で議論できるようになること、AIを仕事で使いこなすことも目標です。運動も学びも、日々試しながら続けています。</p>
+				<p>
+					最近は、コードを書けないところからClaude Codeを使って、トレーニングや暮らしで使う道具を作っています。作ったものは<a href="/works" class="text-link">Works</a>で、作る過程は記事で紹介しています。
+				</p>
 			</div>
 		</header>
 
@@ -57,6 +61,7 @@ const jsonLd = {
 				</p>
 				<div class="essay__links">
 					<a href="/blog" class="text-link">記事一覧へ <span aria-hidden="true">→</span></a>
+					<a href="/works" class="text-link">つくったもの <span aria-hidden="true">→</span></a>
 					<a href="/contact" class="text-link text-link--muted">お問い合わせ</a>
 				</div>
 			</div>

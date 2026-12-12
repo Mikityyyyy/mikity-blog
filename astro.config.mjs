@@ -31,19 +31,15 @@ export default defineConfig({
 			migrations: { runtime: "check", dev: "auto" },
 		}),
 	],
+	// 日本語は端末のフォント（Mac・iPhoneはヒラギノ、AndroidはNoto）を使う。
+	// Noto Sans JPを読み込むと、全ページに約290KBのフォント定義と121本の先読みが入っていた（2026-12-12 サイトレビュー）
 	fonts: [
-		{
-			provider: fontProviders.google(),
-			name: "Noto Sans JP",
-			cssVariable: "--font-sans",
-			weights: [300, 400, 500],
-			fallbacks: ["sans-serif"],
-		},
 		{
 			provider: fontProviders.google(),
 			name: "Jost",
 			cssVariable: "--font-latin",
 			weights: [300, 400, 500],
+			styles: ["normal"],
 			fallbacks: ["sans-serif"],
 		},
 	],

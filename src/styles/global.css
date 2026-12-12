@@ -4,11 +4,11 @@
 	--bg-soft: #f6f6f4;
 	--text: #222222;
 	--text-2: #555555;
-	--muted: #8c8c8c;
+	--muted: #6b6b6b;
 	--line: #e6e6e3;
-	--accent: #2f86c8;
+	--accent: #246fa8;
 
-	--sans: var(--font-sans), "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+	--sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, system-ui, sans-serif;
 	--latin: var(--font-latin), var(--sans);
 
 	--shell: 1200px;
@@ -277,7 +277,6 @@ main:focus {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	animation: fade 1.4s var(--ease) both;
 }
 
 .hero__copy {
@@ -302,19 +301,12 @@ main:focus {
 	color: var(--text-2);
 }
 
-.hero__copy .button {
+.hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 12px;
 	margin-top: 10px;
-}
-
-@keyframes fade {
-	from {
-		opacity: 0;
-		transform: scale(1.02);
-	}
-	to {
-		opacity: 1;
-		transform: none;
-	}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -661,6 +653,10 @@ a.story__link:hover .story__title {
 }
 
 /* ---------- Archive ---------- */
+.archive {
+	padding-bottom: clamp(72px, 10vw, 128px);
+}
+
 .archive-head {
 	padding-block: clamp(64px, 9vw, 112px) clamp(40px, 5vw, 64px);
 	text-align: center;
@@ -791,6 +787,80 @@ a.story__link:hover .story__title {
 	list-style: none;
 	font-size: 12px;
 	color: var(--muted);
+}
+
+.article__work {
+	display: grid;
+	gap: 6px;
+	margin-bottom: 32px;
+	padding: 20px 24px;
+	background: var(--bg-soft);
+	transition: opacity 0.2s;
+}
+
+.article__work:hover {
+	opacity: 0.75;
+}
+
+.article__work-title {
+	font-weight: 500;
+	line-height: 1.7;
+}
+
+.article__work-more {
+	font-size: 13px;
+	color: var(--accent);
+}
+
+.author {
+	display: flex;
+	gap: 18px;
+	align-items: flex-start;
+	margin-bottom: 32px;
+	padding-top: 24px;
+	border-top: 1px solid var(--line);
+}
+
+.author__photo {
+	flex: none;
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.author p {
+	margin: 0;
+}
+
+.author__name {
+	font-weight: 500;
+}
+
+.author__bio {
+	font-size: 13px;
+	line-height: 1.9;
+	color: var(--text-2);
+}
+
+.author__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin-top: 6px !important;
+	font-family: var(--latin);
+	font-size: 12px;
+	letter-spacing: 0.08em;
+}
+
+.author__links a {
+	padding-block: 4px;
+	color: var(--text-2);
+}
+
+.author__links a:hover,
+.author__name a:hover {
+	color: var(--accent);
 }
 
 .article__actions {
@@ -970,6 +1040,8 @@ a.story__link:hover .story__title {
 }
 
 .site-footer ul a {
+	display: inline-block;
+	padding-block: 4px;
 	color: var(--text-2);
 	transition: color 0.2s;
 }

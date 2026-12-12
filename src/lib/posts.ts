@@ -41,10 +41,3 @@ export function readingMinutes(blocks: PortableTextBlock[] | undefined): number 
 export function primaryCategory(terms: Record<string, { slug: string; label: string }[]> | undefined) {
   return normalizeCategory(terms?.category?.[0]);
 }
-
-export function issueLabel(date = new Date()): string {
-  const parts = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "2-digit", timeZone: "Asia/Tokyo" }).formatToParts(date);
-  const year = parts.find((part) => part.type === "year")?.value;
-  const month = parts.find((part) => part.type === "month")?.value;
-  return `No. ${year}.${month}`;
-}
