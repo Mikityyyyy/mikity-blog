@@ -45,8 +45,8 @@ export const currentGoals = [
   { label: "BIG 3", current: "505", unit: "kg", target: "520 KG" },
   // HYROXの記録はOpenの自己ベスト（2026/11 Seoul）、目標は2027/1のOsaka Pro
   { label: "HYROX", current: "1:09:53", unit: "", target: "PRO SUB 85" },
-  // 目標は2026/12の湘南国際マラソン
-  { label: "MARATHON", current: "3:51:58", unit: "", target: "SUB 3.75" },
+  // 記録はフルマラソンの自己ベスト（2026/12 本人指定）
+  { label: "MARATHON", current: "3:49:49", unit: "", target: "SUB 3.5" },
 ] as const;
 
 // レイアウト確認用の記事サンプル。EmDashには保存せず、開発サーバーでのみ表示する。
