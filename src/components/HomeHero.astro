@@ -1,0 +1,211 @@
+---
+const scenes = [
+	{ src: "/sample-running.webp", label: "ランニング", alt: "朝の川沿いを走る後ろ姿" },
+	{ src: "/journal-cover-training.webp", label: "筋トレ", alt: "ジムでバーベルの前に立つ後ろ姿" },
+	{ src: "/sample-strength.webp", label: "デスク", alt: "朝の光が差すデスクに向かう後ろ姿" },
+];
+---
+
+<section class="hero" aria-labelledby="hero-title">
+	<div class="film">
+		{scenes.map((scene, i) => (
+			<img src={scene.src} alt={scene.alt} class:list={{ on: i === 0 }}
+				aria-hidden={i !== 0} fetchpriority={i === 0 ? "high" : "auto"} />
+		))}
+	</div>
+	<div class="intro">
+		<p>Building my life</p>
+		<h1 id="hero-title">仕事、身体、学び、<br />暮らしの記録。</h1>
+		<a href="#journal">記事を読む <span aria-hidden="true">↓</span></a>
+	</div>
+	<div class="controls" role="group" aria-label="トップ写真" hidden>
+		{scenes.map((scene, i) => (
+			<button type="button" data-scene aria-label={scene.label} aria-pressed={i === 0}><span></span></button>
+		))}
+		<button type="button" data-play aria-label="写真の自動切替を停止">Ⅱ</button>
+	</div>
+</section>
+
+<script>
+	const hero = document.querySelector<HTMLElement>(".hero")!;
+	const shots = Array.from(hero.querySelectorAll(".film img"));
+	const buttons = Array.from(hero.querySelectorAll<HTMLButtonElement>("[data-scene]"));
+	const play = hero.querySelector<HTMLButtonElement>("[data-play]")!;
+	const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+	const interval = 4000;
+	let manuallyPaused = false;
+	let paused = reduce.matches;
+	let current = 0;
+	let progress: Animation | undefined;
+
+	function syncPlayback() {
+		const idle = document.hidden || hero.getBoundingClientRect().bottom <= 0;
+		hero.classList.toggle("still", paused || idle);
+		if (paused || idle) progress?.pause();
+		else progress?.play();
+	}
+
+	function show(index: number) {
+		if (index !== current) {
+			hero.querySelector(".leaving")?.classList.remove("leaving");
+			shots[current].classList.add("leaving");
+			current = index;
+		}
+		shots.forEach((img, i) => {
+			img.classList.toggle("on", i === index);
+			img.setAttribute("aria-hidden", String(i !== index));
+			buttons[i].setAttribute("aria-pressed", String(i === index));
+		});
+		progress?.cancel();
+		if (paused) return;
+		// 進行バーと次の切り替えを同じ時計で動かす。フェード時間も4秒に含める。
+		progress = buttons[index].firstElementChild!.animate(
+			[{ transform: "scaleX(.09)" }, { transform: "scaleX(1)" }],
+			{ duration: interval, fill: "both" },
+		);
+		progress.onfinish = () => {
+			if (!paused) show((current + 1) % shots.length);
+		};
+		syncPlayback();
+	}
+
+	function pause(value: boolean) {
+		paused = value;
+		play.textContent = paused ? "▶" : "Ⅱ";
+		play.setAttribute("aria-label", paused ? "写真の自動切替を開始" : "写真の自動切替を停止");
+		if (paused) {
+			progress?.cancel();
+			syncPlayback();
+		} else show(current);
+	}
+
+	buttons.forEach((button, i) => button.addEventListener("click", () => {
+		manuallyPaused = true;
+		pause(true);
+		show(i);
+	}));
+	play.addEventListener("click", () => {
+		manuallyPaused = !paused;
+		pause(manuallyPaused);
+	});
+	reduce.addEventListener("change", () => pause(manuallyPaused || reduce.matches));
+	document.addEventListener("visibilitychange", syncPlayback);
+	window.addEventListener("resize", syncPlayback);
+	let stage = -1;
+	function updateStage() {
+		const rect = hero.getBoundingClientRect();
+		const offset = -rect.top / rect.height;
+		const next = offset < .06 ? 0 : offset < .32 ? 1 : offset < 1 ? 2 : 3;
+		if (stage === next) return;
+		stage = next;
+		if (!paused && !reduce.matches && next < shots.length && next !== current) show(next);
+		else syncPlayback();
+	}
+	window.addEventListener("scroll", updateStage, { passive: true });
+	window.addEventListener("pageshow", updateStage);
+	pause(paused);
+	updateStage();
+	hero.querySelector<HTMLElement>(".controls")!.hidden = false;
+
+	const observer = new IntersectionObserver((entries) => {
+		for (const entry of entries) {
+			if (!entry.isIntersecting) continue;
+			entry.target.classList.replace("home-wait", "home-arrive");
+			observer.unobserve(entry.target);
+		}
+	});
+	document.querySelectorAll("main .story, main .section__head, main .split").forEach(el => {
+		if (el.getBoundingClientRect().top < innerHeight) return;
+		el.classList.add("home-wait");
+		observer.observe(el);
+	});
+</script>
+
+<style>
+	.hero {
+		--pad: max(7vw, (100vw - 1330px) / 2);
+		position: relative;
+		isolation: isolate;
+		min-height: clamp(530px, 47vw, 880px);
+		display: flex;
+		align-items: center;
+		padding: 0 var(--pad);
+		overflow: hidden;
+		background: var(--sage);
+		color: var(--text);
+	}
+	.film {
+		position: absolute;
+		inset: 0 0 0 22%;
+		z-index: -1;
+		overflow: hidden;
+		mask-image: linear-gradient(90deg, transparent, black 43%);
+	}
+	.film img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 46%;
+		opacity: 0;
+		transition: opacity 1.2s;
+	}
+	.film img.on, .film img.leaving {
+		opacity: 1;
+		z-index: 1;
+		animation: push 9s linear both;
+	}
+	.film img.on { z-index: 2; }
+	.still .film img { animation-play-state: paused; }
+	@keyframes push { from { transform: scale(1.01); } to { transform: scale(1.095); } }
+	.intro p {
+		font: 500 11px/1.85 var(--latin);
+		color: var(--accent);
+		text-transform: uppercase;
+		letter-spacing: .21em;
+		margin-bottom: 19px;
+	}
+	h1 { font-size: clamp(29px, 2.65vw, 50px); line-height: 1.72; letter-spacing: .13em; }
+	.intro a {
+		display: inline-flex;
+		gap: 28px;
+		color: var(--accent);
+		margin-top: 42px;
+		padding-bottom: 5px;
+		font-size: 13px;
+		border-bottom: 1px solid;
+	}
+	.controls:not([hidden]) { position: absolute; bottom: 5%; display: flex; gap: 6px; }
+	button {
+		position: relative;
+		cursor: pointer;
+		border: 0;
+		padding: 0;
+		background: none;
+		width: 46px;
+		height: 44px;
+		color: var(--accent);
+		font-size: 14px;
+	}
+	[data-scene]::before, button span {
+		content: "";
+		position: absolute;
+		inset: 50% 0 auto;
+		height: 2px;
+		background: var(--track);
+	}
+	button span { transform-origin: left; background: var(--accent); }
+	[aria-pressed="false"] span { visibility: hidden; }
+	@media (max-width: 800px) {
+		.hero { display: block; min-height: 0; padding: 0; }
+		.film { position: relative; inset: auto; height: clamp(300px, 50svh, 94vw); mask-image: none; }
+		.intro { padding: 30px var(--pad) 34px; }
+		.intro p { margin-bottom: 12px; font-size: 10px; }
+		h1 { font-size: clamp(21px, 6vw, 32px); }
+		.intro a { margin-top: 21px; gap: 14px; }
+		.controls:not([hidden]) { right: 4%; bottom: 24px; gap: 4px; }
+		button { width: 32px; }
+		[data-play] { width: 40px; }
+	}
+</style>

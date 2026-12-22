@@ -1,5 +1,6 @@
 ---
 import { getEmDashCollection } from "emdash";
+import HomeHero from "../components/HomeHero.astro";
 import Base from "../layouts/Base.astro";
 import StoryList from "../components/StoryList.astro";
 import { contentPillars, currentGoals } from "../lib/site-content";
@@ -15,44 +16,19 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 const unavailable = Boolean(error);
 const stories = await withCategories(entries);
-// トップの大きな写真はサイト紹介で固定し、記事はすべて新着として下に並べる
-const latest = stories;
 ---
 
 <Base>
-	<section class="hero" aria-labelledby="hero-title">
-		<div class="hero__media">
-			<img
-				class="hero__img"
-				src="/sample-strength.webp"
-				alt="朝の光が差し込む部屋でデスクとコーヒーに向かう後ろ姿"
-				width="1200"
-				height="896"
-				fetchpriority="high"
-			/>
-		</div>
-		<div class="hero__copy">
-			<p class="eyebrow">Personal Blog</p>
-			<h1 id="hero-title">仕事、身体、学び、暮らしの記録。</h1>
-			<p class="hero__lede">
-				会社員をしながら、筋トレを軸に身体を動かす毎日。トレーニングも、仕事も、学びも。試してわかったことを綴ります。
-				最近は、コードを書けないわたしがClaude Codeで、トレーニングや暮らしの道具をつくった記録が中心です。
-			</p>
-			<div class="hero__actions">
-				<a class="button" href="/blog">記事を読む</a>
-				<a class="button button--ghost" href="/about">このブログについて</a>
-			</div>
-		</div>
-	</section>
+	<HomeHero />
 
-	<section class="section shell" aria-labelledby="latest-title">
+	<section id="journal" class="section shell" aria-labelledby="latest-title">
 		<header class="section__head">
-			<h2 id="latest-title">Blog</h2>
+			<h2 id="latest-title">Journal</h2>
 			<p>新着記事</p>
 		</header>
-		<StoryList stories={latest} unavailable={unavailable} />
+		<StoryList stories={stories} unavailable={unavailable} />
 		{
-			latest.length > 0 && (
+			stories.length > 0 && (
 				<div class="section__more">
 					<a class="button button--ghost" href="/blog">すべての記事を見る</a>
 				</div>
@@ -127,8 +103,8 @@ const latest = stories;
 	<section class="split" aria-labelledby="about-title">
 		<div class="split__media">
 			<img
-				src="/journal-cover-training.webp"
-				alt="自然光の差し込むジムでバーベルの前に立つ後ろ姿"
+				src="/sample-strength.webp"
+				alt="朝の光が差し込むデスクに向かう後ろ姿"
 				width="1200"
 				height="896"
 				loading="lazy"

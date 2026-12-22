@@ -1,4 +1,5 @@
 ---
+import Chirari from "./Chirari.astro";
 import { socialLinks } from "../lib/site-content";
 
 const navItems = [
@@ -19,16 +20,19 @@ function current(href: string) {
 const instagram = socialLinks.find((social) => social.label === "Instagram");
 ---
 
-<header class="site-header">
+<header class="site-header" class:list={{ "home-header": path === "/" }}>
 	<div class="site-header__inner">
-		<a href="/" class="wordmark" aria-label="mikitylife トップへ">mikitylife</a>
+		<a href={path === "/" ? "#top" : "/"} class="wordmark" aria-label="mikitylife トップへ">
+			<Chirari animate={path === "/"} />
+			mikitylife
+		</a>
 		<nav class="site-nav" aria-label="メインナビゲーション">
 			<ul>
 				{
 					navItems.map((item) => (
 						<li>
 							<a href={item.href} aria-current={current(item.href)}>
-								{item.label}
+								{path === "/" && item.href === "/blog" ? "Journal" : item.label}
 							</a>
 						</li>
 					))

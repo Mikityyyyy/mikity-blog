@@ -1,12 +1,14 @@
-/* mikitylife — 白地・大きな写真・細身のゴシックで構成するミニマルなテーマ */
+/* mikitylife — 生成り・大きな写真・細身のゴシックで構成するミニマルなテーマ */
 :root {
-	--bg: #ffffff;
-	--bg-soft: #f6f6f4;
-	--text: #222222;
-	--text-2: #555555;
-	--muted: #6b6b6b;
-	--line: #e6e6e3;
-	--accent: #246fa8;
+	--bg: #faf9f2;
+	--bg-soft: #f0f0e5;
+	--text: #30352a;
+	--text-2: #4d5246;
+	--muted: #626758;
+	--line: #dbddce;
+	--accent: #505d38;
+	--sage: #e1e4d4;
+	--track: #9ea384;
 
 	--sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, system-ui, sans-serif;
 	--latin: var(--font-latin), var(--sans);
@@ -169,7 +171,7 @@ main:focus {
 	position: sticky;
 	top: 0;
 	z-index: 10;
-	background: rgb(255 255 255 / 0.94);
+	background: rgb(250 249 242 / 0.96);
 	backdrop-filter: blur(8px);
 	border-bottom: 1px solid var(--line);
 }
@@ -183,11 +185,19 @@ main:focus {
 }
 
 .wordmark {
+	color: var(--accent);
 	font-family: var(--latin);
 	font-size: 21px;
 	font-weight: 500;
 	letter-spacing: 0.04em;
 	white-space: nowrap;
+}
+
+.site-header .wordmark {
+	display: inline-flex;
+	align-items: center;
+	justify-self: start;
+	gap: 8px;
 }
 
 .site-nav ul {
@@ -257,56 +267,37 @@ main:focus {
 	}
 }
 
-/* ---------- Hero ---------- */
-.hero__media {
-	height: min(78vh, 760px);
-	min-height: 360px;
-	overflow: hidden;
-	background: var(--bg-soft);
+/* Homepage */
+.home-header .site-header__inner { height: 92px; }
+.home-header .wordmark {
+	justify-self: center;
+	gap: 10px;
+	letter-spacing: -.04em;
+	font-size: 24px;
+	grid-column: 2;
+	grid-row: 1;
 }
-
-@media (max-width: 600px) {
-	.hero__media {
-		height: auto;
-		min-height: 0;
-		aspect-ratio: 4 / 5;
-	}
+.home-header .site-nav { grid-column: 1; grid-row: 1; }
+#journal { scroll-margin-top: 92px; padding-top: clamp(50px, 5.6vw, 110px); }
+#journal .section__head { text-align: left; }
+@media screen and (prefers-reduced-motion: no-preference) {
+	.home-wait:not(:focus-within) { opacity: 0; }
 }
-
-.hero__img {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
+.home-arrive, .hero .intro > * { animation: home-enter .75s var(--ease) backwards; }
+.hero .intro h1 { animation-delay: .12s; }
+.hero .intro a { animation-delay: .26s; }
+@keyframes home-enter {
+	from { opacity: 0; transform: translateY(16px); }
+	to { opacity: 1; transform: none; }
 }
-
-.hero__copy {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 22px;
-	max-width: 680px;
-	margin: 0 auto;
-	padding: clamp(56px, 8vw, 96px) var(--gutter) 0;
-	text-align: center;
-}
-
-.hero__copy h1 {
-	font-size: clamp(22px, 3vw, 32px);
-	line-height: 1.7;
-}
-
-.hero__lede {
-	font-size: 14px;
-	line-height: 2.2;
-	color: var(--text-2);
-}
-
-.hero__actions {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 12px;
-	margin-top: 10px;
+@media (max-width: 860px) {
+	.home-header .site-header__inner { display: flex; justify-content: space-between; height: 73px; padding-top: 0; }
+	.home-header .site-header__social { display: none; }
+	.home-header .wordmark { font-size: 20px; gap: 6px; }
+	.home-header .site-nav { margin: 0; }
+	.home-header .site-nav ul { padding: 0; gap: 3.6vw; }
+	.home-header .site-nav a { font-size: 12px; letter-spacing: 0; }
+	#journal { scroll-margin-top: 73px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
