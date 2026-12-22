@@ -131,8 +131,8 @@ const scenes = [
 		align-items: center;
 		padding: 0 var(--pad);
 		overflow: hidden;
-		background: #f1f5f5;
-		color: #293235;
+		background: var(--sage);
+		color: var(--text);
 	}
 	.film {
 		position: absolute;
@@ -161,7 +161,7 @@ const scenes = [
 	@keyframes push { from { transform: scale(1.01); } to { transform: scale(1.095); } }
 	.intro p {
 		font: 500 11px/1.85 var(--latin);
-		color: #23596d;
+		color: var(--accent);
 		text-transform: uppercase;
 		letter-spacing: .21em;
 		margin-bottom: 19px;
@@ -170,7 +170,7 @@ const scenes = [
 	.intro a {
 		display: inline-flex;
 		gap: 28px;
-		color: #175c75;
+		color: var(--accent);
 		margin-top: 42px;
 		padding-bottom: 5px;
 		font-size: 13px;
@@ -185,7 +185,7 @@ const scenes = [
 		background: none;
 		width: 46px;
 		height: 44px;
-		color: #245369;
+		color: var(--accent);
 		font-size: 14px;
 	}
 	[data-scene]::before, button span {
@@ -193,9 +193,9 @@ const scenes = [
 		position: absolute;
 		inset: 50% 0 auto;
 		height: 2px;
-		background: #abbec4;
+		background: var(--track);
 	}
-	button span { transform-origin: left; background: #127ba0; }
+	button span { transform-origin: left; background: var(--accent); }
 	[aria-pressed="false"] span { visibility: hidden; }
 	@media (max-width: 800px) {
 		.hero { display: block; min-height: 0; padding: 0; }
