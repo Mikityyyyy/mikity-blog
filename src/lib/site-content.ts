@@ -2,7 +2,7 @@ export const siteName = "mikitylife";
 export const siteUrl = "https://mikitylife.com";
 export const siteTagline = "仕事、身体、学び、暮らしの記録。";
 export const gaTrackingId = "G-PEJLDFPW4N";
-export const defaultOgImage = "/og-editorial-v3.png";
+export const defaultOgImage = "/og-chirari.png";
 
 export const siteDescription =
   "仕事、身体、学び、暮らしの記録。会社員として働くMikityが、筋トレを中心に、HYROXやマラソン、英語、AIなどの実体験を綴るブログです。";
